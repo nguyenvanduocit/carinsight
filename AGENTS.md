@@ -1,5 +1,7 @@
 # CarInsight agent entry point
 
+For Claude Code, start with [CLAUDE.md](CLAUDE.md). Other agents can read the same project skills directly for task-specific guidance.
+
 Use this branch's root. Start with an observable result before asking for hardware details. Respond in the user's language. If the checkout lacks `toolkit.py`, use the `main` branch in a fresh directory or the provided toolkit archive. Do not switch a user's dirty checkout.
 
 ## First interaction

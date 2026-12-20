@@ -2,13 +2,28 @@
 
 Turn OBD readings into a dashboard you can try before you connect a car. Start with the interactive studio, then let your coding agent adapt the native iPhone app to your vehicle.
 
-**[Open the standalone demo file](demo.html)** · [Agent guide](AGENTS.md) · [Dashboard skill](crates/car-worker/skills/carinsight-dashboard/SKILL.md) · [Optional server](docs/cloud.md)
+**[Claude Code skills](CLAUDE.md)** · [Offline studio](demo.html) · [Other agents](AGENTS.md) · [Personal server](docs/cloud.md)
+
+## Start with Claude Code
+
+Paste this into Claude Code from any workspace.
+
+> Open https://github.com/nguyenvanduocit/carinsight in a fresh folder. Read CLAUDE.md and .claude/skills/carinsight/SKILL.md. Show me the interactive demo first, then help me set up my car. Do the technical work for me and keep credentials and vehicle identifiers private.
+
+Already in the checkout? Describe your goal in your language or use `/carinsight`. The [14 project skills](.claude/skills/) live in the repo. A link alone does not install them globally. If the session started outside the checkout, Claude can read the skill files directly.
+
+| Try asking | Claude starts with |
+| --- | --- |
+| “Find my adapter and check whether it can read RPM and speed together.” | BLE discovery, adapter checks and ECU evidence |
+| “Tìm PID áp suất lốp cho xe của tôi.” | Vehicle variant, OBDb and a read-only verification plan |
+| “Build a night dashboard and check for clipped labels on my iPhone.” | Presets, native draw functions and grid checks |
+| “Deploy my own Worker, then connect Claude to it.” | Cloudflare preflight, private storage and MCP verification |
 
 GitHub shows HTML as source. Download the raw file, then open it locally in a browser. It works offline, with simulated readings, 10 layouts, 29 instruments and 6 palettes.
 
 ![CarInsight Studio with adjustable speed, RPM and a dual trace](docs/studio.png)
 
-## Give this to your agent
+## Other agents and manual setup
 
 > Use https://github.com/nguyenvanduocit/carinsight and follow AGENTS.md. Show me an interactive dashboard first. Then help me identify my adapter, match my exact car in OBDb, design a compatible dashboard and build and install the iPhone app. Keep my VIN, credentials and logs local. Ask before hardware access, installation or cloud changes.
 
