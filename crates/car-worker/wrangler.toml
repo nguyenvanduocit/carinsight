@@ -1,0 +1,24 @@
+name = "carinsight-toolkit"
+main = "build/index.js"
+compatibility_date = "2026-12-01"
+
+[build]
+command = "worker-build --release"
+
+[[r2_buckets]]
+binding = "TRIPS"
+bucket_name = "carinsight-toolkit-trips"
+
+[durable_objects]
+bindings = [
+  { name = "CAR_STATE", class_name = "CarState" },
+  { name = "PROFILES", class_name = "ProfileStore" },
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CarState"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["ProfileStore"]

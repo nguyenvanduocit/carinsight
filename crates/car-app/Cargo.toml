@@ -1,0 +1,23 @@
+[package]
+name = "car-app"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+car-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-core-bluetooth = "0.3"
+objc2-core-location = "0.3"
+dispatch2 = "0.3"
+ureq = "3"
+gui = { git = "https://github.com/nguyenvanduocit/shadcn-rs", rev = "31c85b0225a568a1364e54c21b1683f0ced3b697" }
+shadcn = { git = "https://github.com/nguyenvanduocit/shadcn-rs", rev = "31c85b0225a568a1364e54c21b1683f0ced3b697" }
+
+[lints]
+workspace = true

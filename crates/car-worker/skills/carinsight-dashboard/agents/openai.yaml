@@ -1,0 +1,4 @@
+interface:
+  display_name: "CarInsight Dashboard"
+  short_description: "Design and validate CarInsight vehicle dashboards"
+  default_prompt: "Use $carinsight-dashboard to design a Ranger dashboard from my profile and check it at two phone sizes."

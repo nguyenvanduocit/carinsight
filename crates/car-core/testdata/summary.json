@@ -1,0 +1,19 @@
+{
+  "trip_id": "20260101_120000",
+  "start": "2026-01-01T12:00:00",
+  "end": "2026-01-01T12:01:00",
+  "odometer_start_km": 100,
+  "odometer_end_km": 101,
+  "distance_km": 1,
+  "duration_s": 60,
+  "rows": 3,
+  "gps_start": [
+    12,
+    34
+  ],
+  "gps_end": [
+    12,
+    34
+  ],
+  "channels": []
+}

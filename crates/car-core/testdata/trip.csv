@@ -1,0 +1,4 @@
+Time, Engine RPM (RPM), Vehicle speed (km/h), Vehicle Odometer (km), Latitude (deg), Longitude (deg)
+01/01/2026 12:00:00.0000 PM,1000,0,100,12,34
+01/01/2026 12:00:30.0000 PM,1500,60,100.5,12,34
+01/01/2026 12:01:00.0000 PM,800,0,101,12,34

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# cargo with local settings from .env (see .env.example); a variable already set in the environment wins.
+# CARINSIGHT_SHADCN_PATH: a shadcn-rs checkout that gui and shadcn build from instead of the pin in Cargo.toml, with its [patch.crates-io].
+# CARINSIGHT_SERVER / CARINSIGHT_UPLOAD_TOKEN: compiled into car-app; empty disables uploads.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ -f .env ]]; then
+    while IFS='=' read -r key value; do
+        if [[ $key =~ ^[A-Z_][A-Z0-9_]*$ && -z ${!key+set} ]]; then export "$key=$value"; fi
+    done <.env
+fi
+
+args=()
+if [[ -n ${CARINSIGHT_SHADCN_PATH:-} ]]; then
+    ui="$(cd "$CARINSIGHT_SHADCN_PATH" && pwd -P)"
+    for crate in gui shadcn; do
+        [[ -f "$ui/crates/$crate/Cargo.toml" ]] || { echo "Missing $ui/crates/$crate/Cargo.toml" >&2; exit 1; }
+        args+=(--config "patch.'https://github.com/nguyenvanduocit/shadcn-rs'.$crate.path='$ui/crates/$crate'")
+    done
+    # Cargo applies [patch] from the root workspace only: carry the checkout's own crates.io patches (its wgpu fork).
+    while IFS= read -r patch; do args+=(--config "$patch"); done < <(python3 - "$ui" <<'PY'
+import os, sys, tomllib
+root = sys.argv[1]
+with open(os.path.join(root, "Cargo.toml"), "rb") as f:
+    patches = tomllib.load(f).get("patch", {}).get("crates-io", {})
+for name, spec in patches.items():
+    if "path" in spec:
+        spec["path"] = os.path.join(root, spec["path"])
+    for key, value in spec.items():
+        print(f"patch.crates-io.{name}.{key} = '{value}'")
+PY
+)
+fi
+if [[ ${#args[@]} -eq 0 ]]; then
+    exec cargo "$@"
+fi
+
+# A path patch rewrites dependency sources in Cargo.lock: work on a disposable copy so the pinned lock stays intact.
+lockdir="$(mktemp -d "${TMPDIR:-/tmp}/carinsight-lock.XXXXXXXX")"
+trap 'rm -f "$lockdir/Cargo.lock"; rmdir "$lockdir"' EXIT
+cp Cargo.lock "$lockdir/Cargo.lock"
+export CARGO_RESOLVER_LOCKFILE_PATH="$lockdir/Cargo.lock"
+cargo "$1" "${args[@]}" "${@:2}"
